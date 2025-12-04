@@ -1,0 +1,359 @@
+/* src/components/Chat/chat.css */
+/* Minimal clean styles — adapt to your theme */
+
+.chat-page {
+  display: flex;
+  gap: 12px;
+  height: calc(100vh - 90px);
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.chat-sidebar {
+  width: 320px;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #e6eef9;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 6px 18px rgba(16,24,40,0.04);
+}
+
+.chat-sidebar-header h3 { margin: 0 0 8px 0; font-size: 16px; }
+.chat-conversations {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.chat-conv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  text-align: left;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.chat-conv:hover { background: #f3f7fb; }
+.chat-conv.active { background: rgba(37,99,235,0.08); }
+
+.conv-left { display:flex; gap:8px; align-items:center; }
+.conv-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#0ea5e9,#2563eb);
+  color: white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+}
+.conv-meta { display:flex; flex-direction:column; gap:2px; }
+.conv-title { font-weight:700; font-size:14px; }
+.conv-last { font-size:12px; color: #6b7280; max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.conv-right { display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
+.conv-unread { background:#ef4444; color:#fff; padding:2px 6px; border-radius:999px; font-size:12px; }
+.conv-time { font-size:11px; color:#94a3b8; }
+
+.chat-sidebar-footer { margin-top:8px; }
+
+.chat-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+}
+
+.chat-placeholder {
+  margin: auto;
+  text-align: center;
+  color: #475569;
+}
+
+.chat-window {
+  width: 100%;
+  display:flex;
+  flex-direction:column;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #e6eef9;
+  box-shadow: 0 6px 18px rgba(16,24,40,0.04);
+  overflow: hidden;
+}
+
+.chat-window-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.chat-window-title { display:flex; gap:10px; align-items:center; }
+.conv-sub { font-size:12px; color:#6b7280; }
+
+.chat-messages {
+  flex:1;
+  overflow:auto;
+  padding: 12px;
+  display:flex;
+  flex-direction:column;
+  gap: 8px;
+  background: linear-gradient(180deg, #fbfdff, #ffffff);
+}
+
+.chat-msg { display:flex; width:100%; }
+.chat-msg.me { justify-content:flex-end; }
+.chat-msg.them { justify-content:flex-start; }
+
+.chat-msg-bubble {
+  max-width: 72%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #0f172a;
+  box-shadow: 0 6px 18px rgba(16,24,40,0.04);
+}
+
+.chat-msg.me .chat-msg-bubble { background: linear-gradient(90deg,#2563eb,#06b6d4); color: #fff; }
+.chat-msg-time { font-size:10px; color: rgba(0,0,0,0.45); margin-top:6px; }
+
+/* composer */
+.chat-composer {
+  display:flex;
+  gap:8px;
+  padding: 12px;
+  border-top:1px solid #f1f5f9;
+  align-items:center;
+}
+
+.chat-composer textarea {
+  flex:1;
+  min-height:48px;
+  max-height:160px;
+  padding: 8px 10px;
+  border-radius:8px;
+  border:1px solid #e6eef9;
+  resize: none;
+  font-size:14px;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight:700;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid #e6eef9;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+/* ---------------------------------------------------
+   🔥 Improved Message Composer (WhatsApp / Messenger style)
+--------------------------------------------------- */
+
+.chat-composer {
+  display: flex;
+  align-items: center;
+  padding: 14px;
+  background: #fff;
+  border-top: 1px solid #eef2f6;
+  gap: 10px;
+  position: relative;
+}
+
+.chat-composer textarea {
+  flex: 1;
+  min-height: 42px;
+  max-height: 200px;
+  padding: 12px 14px;
+  border-radius: 22px;
+  border: 1px solid #dce3ee;
+  font-size: 15px;
+  resize: none;
+  outline: none;
+  line-height: 20px;
+  background: #f9fbfe;
+  transition: 0.2s;
+}
+
+.chat-composer textarea:focus {
+  border-color: #60a5fa;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Round Send Button */
+.chat-composer button.btn-primary {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  transition: 0.2s;
+}
+
+.chat-composer button.btn-primary:hover {
+  transform: scale(1.06);
+  box-shadow: 0 5px 16px rgba(37, 99, 235, 0.45);
+}
+
+/* Send Button Icon */
+.chat-composer button.btn-primary::before {
+  content: "➤";
+  font-size: 18px;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* ---------------------------------------------------
+   🔥 Cleaner Message Bubbles
+--------------------------------------------------- */
+.chat-msg-bubble {
+  position: relative;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.chat-msg.me .chat-msg-bubble {
+  border-bottom-right-radius: 4px;
+}
+
+.chat-msg.them .chat-msg-bubble {
+  border-bottom-left-radius: 4px;
+  background: #f0f4f9;
+}
+
+/* Time styling */
+.chat-msg-time {
+  margin-top: 4px;
+  text-align: right;
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+/* ---------------------------------------------------
+   🔥 Sidebar improvements (cleaner & modern)
+--------------------------------------------------- */
+
+.chat-conv {
+  padding: 10px;
+  border-radius: 10px;
+  transition: 0.18s;
+}
+
+.chat-conv:hover {
+  background: #eef4ff;
+}
+
+.chat-conv.active {
+  background: linear-gradient(120deg, #2563eb22, #34d39922);
+  border: 1px solid #2563eb33;
+}
+
+.conv-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#2563eb,#1e40af);
+  font-size: 18px;
+}
+
+.conv-last {
+  color: #6c7a91;
+  font-size: 12px;
+}
+
+/* Unread badge */
+.conv-unread {
+  background: #dc2626;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 18px;
+  color: #fff;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Remove outer padding so right side expands fully */
+.chat-page {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Sidebar fixed, chat window takes rest */
+.chat-sidebar {
+  width: 320px; /* keep sidebar width */
+  flex-shrink: 0;
+  border-radius: 0; /* optional: remove rounding to make clean full-height */
+}
+
+.chat-main {
+  flex: 1;
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.chat-window {
+  flex: 1;
+  height: 100%;
+  width: 100%;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-messages {
+  flex: 1;
+  height: 100%;
+  max-height: 100%;
+}
+
+.chat-composer {
+  padding: 16px;
+  border-top: 2px solid #f1f5f9;
+}

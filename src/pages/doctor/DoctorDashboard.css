@@ -1,0 +1,151 @@
+/* ------------------------------------------------------
+   DOCTOR DASHBOARD – CLEAN, SAFE, PROFESSIONAL THEME
+   (Improves visuals WITHOUT breaking layout or JSX)
+------------------------------------------------------- */
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  font-family: "Inter", Arial, sans-serif;
+  animation: fadeScreen 0.4s ease-out;
+  background: #f5f7fb;
+}
+
+@keyframes fadeScreen {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* MAIN AREA */
+.dashboard-main {
+  flex: 1;
+  padding: 26px;
+  background: #f5f7fb;
+}
+
+/* HEADINGS */
+.dashboard-main h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: #0c4a6e;
+}
+
+.dashboard-main h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 24px;
+  margin-bottom: 12px;
+  color: #0f172a;
+}
+
+/* ------------------------------------------------------
+   STAT CARDS
+------------------------------------------------------- */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  border: 1px solid #edf2f7;
+  transition: 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.10);
+}
+
+.stat-card h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.stat-card p {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0c4a6e;
+  margin: 0;
+}
+
+/* ------------------------------------------------------
+   TABLE STYLE
+------------------------------------------------------- */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  margin-bottom: 24px;
+}
+
+.table th {
+  padding: 14px;
+  background: #e8f3ff;
+  font-weight: 700;
+  color: #0c4a6e;
+  text-align: left;
+  border-bottom: 1px solid #e1e8f0;
+  font-size: 14px;
+}
+
+.table td {
+  padding: 14px;
+  border-bottom: 1px solid #eef2f6;
+  color: #1f2937;
+  font-size: 15px;
+  transition: background 0.2s ease;
+}
+
+.table tr:hover td {
+  background: #f8fcff;
+}
+
+/* ------------------------------------------------------
+   SPECIAL TEXTS
+------------------------------------------------------- */
+
+.loading {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #0c4a6e;
+}
+
+.loading.error {
+  color: #dc2626;
+}
+
+p.empty {
+  color: #64748b;
+  font-size: 15px;
+}
+
+/* ------------------------------------------------------
+   RESPONSIVE
+------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-main {
+    padding: 16px;
+  }
+}

@@ -1,0 +1,186 @@
+/* ------------------------------------------------------ */
+/*   SHARED FORM + REPORT + HISTORY — PREMIUM ANIMATION   */
+/* ------------------------------------------------------ */
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #0e4b84;
+  --soft-bg: #f9fafb;
+  --border: #d0d7e2;
+  --card-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+/* ---------------------------------------- */
+/*                FORM AREA                 */
+/* ---------------------------------------- */
+
+.form-container {
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeSlide 0.5s ease-out;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Inputs */
+.form-container input,
+.form-container select,
+.form-container textarea {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  transition: 0.25s ease;
+  background: white;
+}
+
+.form-container input:focus,
+.form-container select:focus,
+.form-container textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.18);
+  transform: translateY(-2px);
+}
+
+/* Buttons */
+.form-container button {
+  padding: 12px;
+  border-radius: 8px;
+  background: linear-gradient(90deg,#2563eb,#06b6d4);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  margin-top: 8px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  box-shadow: 0 4px 14px rgba(37,99,235,0.25);
+}
+
+.form-container button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(37,99,235,0.35);
+  background: linear-gradient(90deg,#1d4ed8,#0ea5e9);
+}
+
+.form-container button:active {
+  transform: translateY(-1px);
+}
+
+/* ---------------------------------------- */
+/*                REPORT CARD               */
+/* ---------------------------------------- */
+
+.report-card {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(18,38,63,0.06);
+  animation: cardPop 0.45s ease-out;
+}
+
+@keyframes cardPop {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Report Header */
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.report-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Risk Indicator */
+.risk-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  animation: fadeIn 0.4s ease;
+}
+
+.risk-badge.low { background-color: #2db67a; }
+.risk-badge.medium { background-color: #f3b41a; }
+.risk-badge.high { background-color: #f44336; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------------------------------------- */
+/*                HISTORY BOXES             */
+/* ---------------------------------------- */
+
+.history-box {
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  margin-top: 12px;
+  overflow: hidden;
+  background: white;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  transition: 0.25s ease;
+  animation: fadeSlide 0.5s ease-out;
+}
+
+.history-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.history-header {
+  background: #f1f5f9;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.history-content {
+  padding: 10px;
+  background: #f9fafb;
+  font-size: 14px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+}
+
+/* Smooth expand animation */
+.history-content.expanded {
+  padding: 10px;
+  max-height: 300px;
+}
+
+/* Delete button */
+.delete-btn {
+  background: #ef4444;
+  color: white;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: none;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.delete-btn:hover {
+  background: #b91c1c;
+  transform: scale(1.08);
+}

@@ -1,0 +1,13 @@
+.dashboard-wrapper { width: 100%;display:flex; min-height:100vh; }
+.admin-main { flex:1; padding:24px; background: linear-gradient(180deg,#f8fbff,#ffffff); overflow:auto; }
+.summary { display:flex; gap:16px; margin-bottom:16px; }
+.card { background:white;padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,.06); flex:1; text-align:center; }
+.form-section { background:white;padding:16px;border-radius:12px;margin-bottom:16px; box-shadow:0 6px 18px rgba(2,6,23,.04); }
+.form-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.form-row input { padding:10px;border-radius:8px;border:1px solid #e6eefb; min-width:140px; flex:1; }
+.form-row button { padding:10px 14px;border-radius:8px;  background: linear-gradient(90deg, #1d4ed8, #0ea5e9);color:white;border:none;cursor:pointer;font-weight:700; }
+.table-card { background:white;padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,.04); margin-bottom:12px; overflow:auto;}
+table { width:100%; border-collapse: collapse; }
+th,td { padding:8px;border-bottom:1px solid #eef5ff; text-align:left; }
+table button { padding:6px 10px;border-radius:6px;  background:  #003b73;color:white;border:none; cursor:pointer; }
+table button:hover {   background:  #0e4b84; }

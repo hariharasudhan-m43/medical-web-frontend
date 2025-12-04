@@ -1,0 +1,353 @@
+/* ============================================================
+   GLOBAL ROOT VARIABLES
+============================================================ */
+:root{
+  --primary-1: #4facfe;
+  --primary-2: #00f2fe;
+  --muted: #718096;
+  --card-bg: rgba(255,255,255,0.98);
+  --glass-border: rgba(255,255,255,0.18);
+}
+
+* { box-sizing: border-box; }
+body, html, #root { height: 100%; }
+
+/* ============================================================
+   PAGE WRAPPER
+============================================================ */
+.lp-page{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+  position:relative;
+  font-family:"Inter",system-ui,Segoe UI,Roboto,Arial;
+  overflow:hidden;
+  background:transparent;
+}
+
+/* ============================================================
+   BACKGROUND LAYER (FLOATING BLOBS + FLOAT ICONS)
+============================================================ */
+.lp-bg{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+/* -------------------- FLOATING BLOBS -------------------- */
+.lp-blob{
+  position:absolute;
+  width:40vmax;
+  height:40vmax;
+  border-radius:50%;
+  filter:blur(40px);
+  opacity:0.28;
+  animation:blobMove 18s ease-in-out infinite;
+}
+
+.blob-1{
+  background:radial-gradient(circle,#4facfe,#00f2fe);
+  top:-20%;
+  left:-15%;
+}
+
+.blob-2{
+  background:radial-gradient(circle,#64e1c8,#4facfe);
+  top:10%;
+  right:-10%;
+  animation-delay:3s;
+}
+
+.blob-3{
+  background:radial-gradient(circle,#90c9ff,#7688ff);
+  bottom:-25%;
+  left:25%;
+  animation-delay:6s;
+}
+
+/* Blob movement animation */
+@keyframes blobMove{
+  0%{ transform:translate(0,0) scale(1); }
+  33%{ transform:translate(40px,-30px) scale(1.1); }
+  66%{ transform:translate(-40px,20px) scale(0.95); }
+  100%{ transform:translate(0,0) scale(1); }
+}
+
+/* -------------------- FLOATING MEDICAL ICONS -------------------- */
+.lp-floating-icon{
+  position:absolute;
+  font-size:26px;
+  opacity:0.22;
+  color:white;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,0.15));
+  animation:floatIcon 7s ease-in-out infinite,
+           drift 18s linear infinite;
+}
+
+/* Wave motion */
+@keyframes floatIcon{
+  0%,100% { transform:translateY(0) scale(1) rotate(0deg); }
+  50% { transform:translateY(-18px) scale(1.08) rotate(6deg); }
+}
+
+/* Horizontal drift */
+@keyframes drift{
+  0% { transform:translateX(0); }
+  50% { transform:translateX(25px); }
+  100% { transform:translateX(0); }
+}
+
+/* ============================================================
+   MAIN LOGIN CONTAINER
+============================================================ */
+.lp-container{
+  width:100%;
+  max-width:1180px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 30px 80px rgba(2,6,23,0.35);
+  background:var(--card-bg);
+  position:relative;
+  z-index:2;
+}
+
+/* ============================================================
+   LEFT PANEL
+============================================================ */
+.lp-left{
+  background:linear-gradient(135deg,var(--primary-1),var(--primary-2));
+  padding:52px;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.lp-left::before{
+  content:'';
+  position:absolute;
+  top:-50%;
+  right:-50%;
+  width:200%;
+  height:200%;
+  background:radial-gradient(circle,rgba(255,255,255,0.08),transparent 70%);
+  animation:rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform:rotate(0deg); }
+  to { transform:rotate(360deg); }
+}
+
+.lp-left-inner { position:relative; z-index:2; }
+
+/* Branding */
+.lp-brand{
+  display:flex;
+  gap:14px;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.lp-logo{
+  width:64px;
+  height:64px;
+  border-radius:14px;
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.12);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+}
+
+.lp-brand-text h1{ margin:0; font-size:24px; }
+.lp-brand-text p{ margin-top:6px; opacity:0.95; }
+
+/* Features */
+.lp-features{
+  list-style:none;
+  padding:0;
+  margin-top:18px;
+  max-width:420px;
+}
+
+.lp-features li{
+  display:flex;
+  gap:14px;
+  align-items:center;
+  padding:14px 0;
+  border-bottom:1px solid rgba(255,255,255,0.12);
+}
+
+.fi-icon{
+  width:44px;
+  height:44px;
+  background:rgba(255,255,255,0.12);
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Security Box */
+.lp-security{
+  margin-top:26px;
+  padding:18px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.08);
+  max-width:480px;
+}
+
+/* ============================================================
+   RIGHT PANEL
+============================================================ */
+.lp-right{
+  padding:52px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.lp-right-inner{
+  width:100%;
+  max-width:440px;
+}
+
+/* Header */
+.lp-header h2{
+  font-size:28px;
+  margin:0 0 6px;
+  color:#1f2937;
+}
+
+.lp-header p{
+  margin:0 0 18px;
+  color:var(--muted);
+}
+
+/* ============================================================
+   ROLE SELECTOR
+============================================================ */
+.lp-role-selector{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:22px;
+}
+
+.role-btn{
+  padding:14px;
+  border-radius:12px;
+  background:white;
+  border:2px solid #eef2f7;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  transition:0.18s;
+}
+
+.role-btn.active{
+  background:linear-gradient(135deg,var(--primary-1),var(--primary-2));
+  color:white;
+  border-color:transparent;
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px rgba(79,172,254,0.22);
+}
+
+/* ============================================================
+   FORM FIELDS
+============================================================ */
+.form-group{ margin-bottom:18px; }
+
+.form-group label{
+  font-weight:600;
+  color:#2d3748;
+  margin-bottom:8px;
+  display:block;
+}
+
+.input-wrapper{ position:relative; }
+
+.input-icon{
+  position:absolute;
+  left:12px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#94a3b8;
+}
+
+.lp-form input{
+  width:100%;
+  padding:14px 14px 14px 44px;
+  border-radius:12px;
+  border:2px solid #eef2f7;
+  background:white;
+  transition:0.12s ease;
+}
+
+.lp-form input:focus{
+  border-color:var(--primary-1);
+  box-shadow:0 12px 30px rgba(79,172,254,0.12);
+  transform:translateY(-2px);
+}
+
+/* ============================================================
+   LOGIN BUTTON
+============================================================ */
+.login-btn{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  background:linear-gradient(90deg,var(--primary-1),var(--primary-2));
+  border:none;
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 8px 26px rgba(79,172,254,0.25);
+  transition:0.15s;
+}
+
+.login-btn:hover{
+  transform:translateY(-4px);
+}
+
+/* ============================================================
+   ERROR
+============================================================ */
+.lp-error{
+  margin-bottom:12px;
+  color:#ef4444;
+  font-weight:600;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width:960px){
+  .lp-container{ grid-template-columns:1fr; }
+  .lp-left, .lp-right{ padding:28px; }
+}
+@media (max-width:480px){
+  .lp-role-selector{ grid-template-columns:1fr; }
+  .lp-header h2{ font-size:24px; }
+}
+
+.lp-blob,
+.lp-floating-icon,
+.lp-container {
+  will-change: transform;
+  transition: transform 0.15s ease-out;
+  transform-style: preserve-3d;
+}

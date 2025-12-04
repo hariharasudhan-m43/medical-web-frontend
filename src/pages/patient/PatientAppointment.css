@@ -1,0 +1,314 @@
+/* ============================
+   CALENDAR ROOT
+============================ */
+.calendar-page {
+  width: 100%;
+  padding: 10px;
+}
+
+/* ============================
+   HEADER
+============================ */
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.date-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.date-label {
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #eef5ff;
+}
+
+/* ============================
+   TABS
+============================ */
+.view-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.tab-seg {
+  padding: 8px 14px;
+  background: #e7f0ff;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.tab-seg.active {
+  background: #1d4ed8;
+  color: white;
+}
+
+/* ============================
+   DAY VIEW FIX
+============================ */
+
+/* Timeline container must scroll and be relative */
+.timeline {
+  position: relative;
+  display: flex;
+  border: 1px solid #d9dce2;
+  background: white;
+  overflow-y: scroll;
+  max-height: 650px;
+}
+
+/* Fixed left column for hours */
+.time-col {
+  width: 70px;
+  border-right: 1px solid #e0e3e7;
+  background: #f7f9fb;
+  position: sticky;
+  left: 0;
+  z-index: 5;
+}
+
+.time-slot {
+  height: 60px;
+  padding: 6px 8px;
+  font-size: 13px;
+  color: #475569;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* Right column with appointment region */
+.slots-col {
+  flex: 1;
+  position: relative;
+}
+
+/* Hour rows grid */
+.slot-row {
+  height: 60px;
+  border-bottom: 1px solid #eef0f4;
+}
+
+/* Layer to place appointments */
+.appts-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+/* APPOINTMENT CARD */
+.appt-card {
+  position: absolute;
+  left: 10px;               /* ensures card stays inside */
+  right: 10px;
+  background: #e2ecff;
+  border-left: 5px solid #2563eb;
+  border-radius: 6px;
+  padding: 6px 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+/* Avatar & doctor info */
+.appt-left {
+  display: flex;
+  gap: 8px;
+}
+
+.appt-avatar {
+  width: 28px;
+  height: 28px;
+  background: #1e40af;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.appt-info {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+}
+
+/* Status pill */
+.appt-status-pill {
+  font-size: 11px;
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: #dbeafe;
+  font-weight: 600;
+}
+
+/* Colors per status */
+.appt-card.scheduled { border-left-color: #2563eb; }
+.appt-card.completed { border-left-color: #10b981; }
+.appt-card.cancelled { border-left-color: #dc2626; }
+.appt-card.pending   { border-left-color: #f59e0b; }
+
+/* ============================
+   WEEK VIEW
+============================ */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.week-col {
+  background: white;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #e2e6ee;
+}
+
+.week-col-header {
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.week-appt {
+  padding: 6px;
+  border-radius: 6px;
+  background: #eef4ff;
+  margin-bottom: 6px;
+}
+
+.w-status {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ============================
+   MONTH VIEW
+============================ */
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.month-header {
+  padding: 10px;
+  background: #eaf2ff;
+  font-weight: 600;
+  text-align: center;
+  border: 1px solid #dbe3f3;
+}
+
+.month-cell {
+  min-height: 80px;
+  padding: 6px;
+  background: white;
+  border: 1px solid #eef0f4;
+  position: relative;
+}
+
+.day-number {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.month-appt {
+  font-size: 11px;
+  margin-top: 4px;
+  padding: 3px 6px;
+  background: #eef4ff;
+  border-radius: 4px;
+}
+
+
+
+/* FIX 3-dot dropdown clipping */
+.panel.compact {
+  overflow: visible !important;
+}
+
+.table.compact {
+  position: relative;
+  overflow: visible !important;
+}
+
+.table.compact tbody,
+.table.compact tr,
+.ap-actions {
+  overflow: visible !important;
+  position: relative;
+}
+
+/* DROPDOWN MENU STYLE (same as doctor) */
+.more-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.more-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+}
+
+.more-btn:hover {
+  background: #eef3ff;
+}
+
+.more-panel {
+  position: absolute;
+  right: 0;
+  top: 34px;
+  width: 160px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px 0;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  z-index: 999;
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: 0.15s ease;
+}
+
+.more-panel.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.more-panel button {
+  width: 100%;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.more-panel button:hover {
+  background: #f2f5ff;
+}
+
+.more-panel .danger {
+  color: #d9534f;
+}
+
+.more-panel .danger:hover {
+  background: #ffe7e7;
+}
+

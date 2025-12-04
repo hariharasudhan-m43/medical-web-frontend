@@ -1,0 +1,415 @@
+/* frontend/src/pages/patient/PatientChatbot.css */
+/* ===== Chat Window ===== */
+.chat-window {
+  border: 1px solid rgba(18,38,63,0.08);
+  border-radius: 12px;
+  padding: 15px;
+  height: 400px;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #fbfdff 0%, #f7f9fc 100%);
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  scroll-behavior: smooth;
+  box-shadow: 0 6px 18px rgba(8,15,30,0.04);
+}
+
+/* subtle fade on chat window load */
+.chat-window.fade-in {
+  animation: fadeInUp 420ms cubic-bezier(.2,.9,.3,1) both;
+}
+
+/* Chat messages */
+.chat-message {
+  max-width: 70%;
+  padding: 10px 15px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  word-wrap: break-word;
+  transform-origin: center;
+  will-change: transform, opacity;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.03);
+  opacity: 0;
+  transform: translateY(8px) scale(0.995);
+  animation: bubbleIn 360ms cubic-bezier(.2,.9,.3,1) forwards;
+}
+
+/* add slight delay to each message via JS or CSS nth-child if desired */
+.chat-message[data-delay='1'] { animation-delay: 60ms; }
+.chat-message[data-delay='2'] { animation-delay: 100ms; }
+.chat-message[data-delay='3'] { animation-delay: 140ms; }
+
+/* Bot / user styles separate */
+.chat-message.bot {
+  background: linear-gradient(180deg,#e9f6ff 0%, #dff1ff 100%);
+  color: #044e74;
+  align-self: flex-start;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  box-shadow: 0 8px 20px rgba(3,78,116,0.06);
+}
+
+.chat-message.user {
+  background: linear-gradient(180deg,#0a5270 0%, #093a56 100%);
+  color: #ffffff;
+  align-self: flex-end;
+  margin-left: auto;
+  border-top-right-radius: 6px;
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+  transform-origin: right center;
+  box-shadow: 0 10px 24px rgba(2,6,23,0.12);
+}
+
+/* message metadata small text */
+.chat-message .meta {
+  display:block;
+  font-size:11px;
+  color:rgba(15,23,42,0.45);
+  margin-top:8px;
+}
+
+/* ===== Typing indicator ===== */
+.typing-indicator {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 10px;
+  border-radius:14px;
+  background: rgba(0,0,0,0.03);
+  width:fit-content;
+  animation: pulse 1.6s infinite;
+}
+
+.typing-dots {
+  display:flex;
+  gap:6px;
+  align-items:center;
+  justify-content:center;
+}
+.typing-dots span {
+  width:8px;
+  height:8px;
+  background:#94a3b8;
+  border-radius:50%;
+  display:inline-block;
+  transform: translateY(0);
+  animation: typingDot 1.1s infinite ease-in-out;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.12s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.24s; }
+
+/* ===== Input Area ===== */
+.chat-input-wrapper {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+.chat-input-wrapper input {
+  flex: 1;
+  padding: 12px 15px;
+  font-size: 15px;
+  border-radius: 25px;
+  border: 1px solid rgba(18,38,63,0.08);
+  outline: none;
+  min-height: 45px;
+  background: #ffffff;
+  transition: box-shadow .18s ease, transform .12s ease, border-color .12s ease, background .12s ease;
+  box-shadow: inset 0 -1px 0 rgba(2,6,23,0.02);
+}
+
+/* focus glow */
+.chat-input-wrapper input:focus {
+  box-shadow: 0 10px 26px rgba(14,82,130,0.10);
+  border-color: rgba(14,82,130,0.4);
+  transform: translateY(-2px);
+}
+
+/* send button with ripple */
+.chat-input-wrapper button {
+  padding: 12px 20px;
+  border-radius: 22px;
+  border: none;
+  background: linear-gradient(90deg,#2563eb,#06b6d4);
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+  width: 120px;
+  display: inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+  box-shadow: 0 8px 24px rgba(37,99,235,0.18);
+}
+.chat-input-wrapper button:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(37,99,235,0.22); }
+.chat-input-wrapper button:active { transform: translateY(0); }
+
+/* small ripple effect on click (requires JS to add .ripple) */
+.chat-input-wrapper button.ripple::after {
+  content: "";
+  position: absolute;
+  width: 10px; height: 10px;
+  left: 50%; top: 50%;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  animation: ripple 600ms ease-out;
+}
+
+/* ===== History Boxes ===== */
+.history-box {
+  border: 1px solid rgba(18,38,63,0.06);
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+  overflow: hidden;
+}
+.history-box:hover {
+  box-shadow: 0 12px 30px rgba(6,18,62,0.06);
+  transform: translateY(-4px);
+}
+
+.history-header {
+  padding: 10px 15px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #0f172a;
+  background: linear-gradient(90deg, rgba(241,245,249,0.8), rgba(249,250,251,0.8));
+  border-radius: 10px 10px 0 0;
+}
+
+/* buttons in header */
+.history-header button {
+  background: linear-gradient(90deg,#0369a1,#075985);
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.history-header button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(3,78,116,0.12);
+}
+
+/* content area open/close animation */
+.history-content {
+  padding: 10px 15px;
+  font-size: 14px;
+  color: #334155;
+  display: none;
+  border-top: 1px solid rgba(18,38,63,0.04);
+  background: linear-gradient(180deg,#fbfdff,#f8fafc);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 300ms cubic-bezier(.2,.9,.3,1), padding 300ms ease;
+}
+.history-content.expanded {
+  display: block;
+  padding: 12px 15px;
+  max-height: 420px; /* enough for content */
+}
+
+/* ===== Form Container (Appointments & Health Predictor) ===== */
+.form-container {
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-container input,
+.form-container select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(18,38,63,0.06);
+  font-size: 14px;
+  outline: none;
+  transition: box-shadow .12s ease, border-color .12s ease;
+}
+.form-container input:focus,
+.form-container select:focus {
+  box-shadow: 0 8px 20px rgba(14,82,130,0.06);
+  border-color: rgba(14,82,130,0.32);
+}
+
+.form-container button {
+  padding: 12px 0;
+  border-radius: 8px;
+  background: linear-gradient(90deg,#2563eb,#06b6d4);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  margin-top: 8px;
+  transition: background 0.2s, transform .12s ease, box-shadow .12s ease;
+}
+.form-container button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(6,120,180,0.12);
+}
+.form-container button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== Health Report Card ===== */
+.report-card {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+  box-shadow: 0 6px 20px rgba(18,38,63,0.06);
+  border: 1px solid rgba(18,38,63,0.04);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.report-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 50px rgba(6,18,62,0.06);
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.report-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.risk-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transform-origin:center;
+  animation: badgePop 360ms ease both;
+}
+.risk-badge.low { background-color: #16a34a; }
+.risk-badge.medium { background-color: #f59e0b; }
+.risk-badge.high { background-color: #ef4444; }
+
+/* ===== Dashboard Wrapper ===== */
+.dashboard-wrapper {
+  padding: 20px;
+  background: linear-gradient(180deg,#f7fafc,#f1f5f9);
+  min-height: 100vh;
+}
+
+/* admin-main header tweaks */
+.admin-main h1 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* small helper styles for consistent history boxes (avoid layout changes) */
+.history-box {
+  border: 1px solid rgba(18,38,63,0.06);
+  border-radius: 10px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+/* header inside history box */
+.history-header {
+  background: linear-gradient(90deg,#f8fafc,#f1f5f9);
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* header buttons */
+.history-header button {
+  background: linear-gradient(90deg,#075985,#0369a1);
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  width: 60px;
+}
+.history-header button:hover{
+  box-shadow: 0 8px 16px rgba(3,78,116,0.12);
+}
+
+/* content */
+.history-content {
+  display: none;
+  padding: 10px;
+  background: linear-gradient(180deg,#fbfdff,#f9fafb);
+  max-height: 300px;
+  overflow-y: auto;
+}
+.history-content.expanded {
+  display: block;
+}
+
+/* ===== Animations ===== */
+@keyframes bubbleIn {
+  0% { opacity: 0; transform: translateY(8px) scale(0.995); }
+  60% { opacity: 1; transform: translateY(-2px) scale(1.002); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes typingDot {
+  0% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-6px); opacity: 1; }
+  60% { transform: translateY(0); opacity: 0.6; }
+  100% { transform: translateY(0); opacity: 0.5; }
+}
+
+@keyframes pulse {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.75; transform: scale(0.98); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes badgePop {
+  0% { transform: scale(0.9); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes ripple {
+  0% { transform: translate(-50%,-50%) scale(0.6); opacity: 0.45; }
+  100% { transform: translate(-50%,-50%) scale(6); opacity: 0; }
+}
+
+/* accessibility: reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .chat-message, .chat-window.fade-in, .history-box, .report-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}

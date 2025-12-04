@@ -1,0 +1,245 @@
+/* PatientProfile.css
+   Upgraded: professional micro-animations, subtle entrance, focus glows, button polish,
+   success shimmer and optional skeleton state for async loading.
+*/
+
+/* Layout */
+.admin-main {
+  flex: 1;
+  padding: 30px;
+  background: #f3f4f6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Card */
+.profile-form {
+  background: #fff;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(12, 18, 28, 0.06);
+  max-width: 560px;
+  transform-origin: center;
+  animation: cardEntrance 420ms cubic-bezier(.2,.9,.2,1);
+  transition: box-shadow 220ms ease, transform 200ms ease;
+  border: 1px solid rgba(15, 23, 42, 0.03);
+}
+
+/* Slight lift on hover for desktop users */
+@media (hover: hover) and (pointer: fine) {
+  .profile-form:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(12, 18, 28, 0.10);
+  }
+}
+
+/* Header micro-animation */
+.profile-form h2 {
+  margin: 0 0 14px 0;
+  font-size: 20px;
+  color: #0f172a;
+  letter-spacing: -0.2px;
+  animation: fadeUp 480ms cubic-bezier(.2,.9,.2,1);
+}
+
+/* Form groups */
+.profile-form .form-group {
+  margin-bottom: 16px;
+  animation: fadeUp 420ms cubic-bezier(.2,.9,.2,1);
+}
+
+/* Label */
+.profile-form label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #111827;
+  font-size: 13px;
+  transform-origin: left;
+  transition: color 180ms ease, transform 200ms ease;
+}
+
+/* Input styles */
+.profile-form input,
+.profile-form textarea,
+.profile-form select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e6eefb; /* kept your light border theme */
+  font-size: 14px;
+  color: #0f172a;
+  background: linear-gradient(180deg, #ffffff, #fbfdff);
+  transition: box-shadow 180ms ease, border-color 180ms ease, transform 120ms ease;
+  outline: none;
+}
+
+/* Focus style - clean glow and lift */
+.profile-form input:focus,
+.profile-form textarea:focus,
+.profile-form select:focus {
+  border-color: rgba(59,130,246,0.95);
+  box-shadow: 0 8px 30px rgba(59,130,246,0.10), 0 1px 0 rgba(255,255,255,0.4) inset;
+  transform: translateY(-2px);
+}
+
+/* Placeholder softness */
+.profile-form input::placeholder,
+.profile-form textarea::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+
+/* Save button */
+.profile-form .btn-save {
+  display: inline-block;
+  background: linear-gradient(90deg, #2563eb 0%, #06b6d4 100%);
+  color: white;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(37,99,235,0.14);
+  transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+  will-change: transform;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Button hover / active */
+@media (hover: hover) and (pointer: fine) {
+  .profile-form .btn-save:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 18px 40px rgba(37,99,235,0.18);
+  }
+}
+.profile-form .btn-save:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 20px rgba(37,99,235,0.12);
+}
+
+/* subtle ripple using pseudo element */
+.profile-form .btn-save::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  pointer-events: none;
+}
+
+/* Message (success) */
+.profile-form .message {
+  margin-top: 12px;
+  color: #059669;
+  font-weight: 700;
+  display: inline-block;
+  background: linear-gradient(90deg, rgba(5,150,105,0.06), transparent);
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(5,150,105,0.08);
+  animation: successPop 900ms cubic-bezier(.2,.9,.2,1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* shimmer inside success */
+.profile-form .message::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -40%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255,255,255,0.12), rgba(255,255,255,0.4), rgba(255,255,255,0.12));
+  transform: skewX(-12deg);
+  animation: shimmer 1.2s ease-in-out forwards;
+}
+
+/* small note: pause shimmer if prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .profile-form,
+  .profile-form .message::before,
+  .profile-form .btn-save,
+  .profile-form input {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Loading skeleton utility (apply .skeleton to wrapper) */
+.skeleton .profile-form {
+  background: linear-gradient(90deg, #f8fafc, #eef2f7);
+  pointer-events: none;
+}
+.skeleton .s-line {
+  height: 12px;
+  background: linear-gradient(90deg, rgba(240,240,245,1), rgba(230,235,245,1), rgba(240,240,245,1));
+  border-radius: 6px;
+  margin-bottom: 12px;
+  animation: pulseSkeleton 1.4s ease-in-out infinite;
+}
+
+/* Tiny helper: input label floats slightly when input has value (if you add class .has-value on group) */
+.form-group.has-value label {
+  transform: translateY(-4px) scale(0.98);
+  color: #0f172a;
+}
+
+/* Link / minor text */
+.profile-form small {
+  color: #6b7280;
+}
+
+/* Icons inside inputs (if used) */
+.input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 720px) {
+  .profile-form {
+    padding: 18px;
+    max-width: 100%;
+    border-radius: 12px;
+  }
+}
+
+/* ------------------ Keyframes ------------------ */
+@keyframes cardEntrance {
+  from {
+    transform: translateY(10px) scale(.997);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  from { transform: translateY(6px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes successPop {
+  0% { transform: translateY(6px); opacity: 0; }
+  60% { transform: translateY(-4px); opacity: 1; }
+  100% { transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { left: -40%; }
+  100% { left: 120%; }
+}
+
+@keyframes pulseSkeleton {
+  0% { opacity: 1; transform: translateY(0); }
+  50% { opacity: 0.5; transform: translateY(2px); }
+  100% { opacity: 1; transform: translateY(0); }
+}

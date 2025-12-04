@@ -1,0 +1,109 @@
+/* Layout */
+.dashboard-wrapper {
+  display: flex;
+    width: 100%;
+
+  min-height: 100vh;
+  background: #f3f6f9; /* Light neutral background */
+}
+
+.patient-main {
+  flex: 1;
+  padding: 30px;
+  background: #f3f6f9;
+  min-height: 100vh;
+  overflow-y: auto;
+  transition: background 0.3s ease;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dashboard-header:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.dashboard-header h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1f2937; /* Dark grey */
+  margin-bottom: 10px;
+}
+
+.dashboard-header p {
+  font-size: 14px;
+  color: #4b5563; /* Medium grey */
+  margin-bottom: 6px;
+}
+
+/* Info Cards */
+.patient-info-cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.info-card {
+  flex: 1 1 250px;
+  background: #ffffff;
+  border-left: 5px solid #44d2fa; /* Accent color */
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.info-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+.info-card h3 {
+  margin-bottom: 12px;
+  font-size: 18px;
+  color: #111827; /* Dark text */
+}
+
+.info-card p {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+/* Cards Accent Colors for Different Metrics */
+.info-card.age { border-color: #3b82f6; }       /* Blue */
+.info-card.weight { border-color: #10b981; }    /* Green */
+.info-card.bloodSugar { border-color: #ef4444; }/* Red */
+.info-card.heartRate { border-color: #f59e0b; } /* Amber */
+
+/* Dashboard Content Sections */
+.dashboard-content {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dashboard-content:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* Optional Smooth Animation for Layout */
+.dashboard-wrapper,
+.patient-main,
+.dashboard-header,
+.info-card,
+.dashboard-content {
+  transition: all 0.25s ease-in-out;
+}

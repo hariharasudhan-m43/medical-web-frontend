@@ -1,0 +1,130 @@
+/* MAIN SIDEBAR */
+.sidebar {
+  width: 240px;
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: #ffffff;
+  padding: 20px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 0 25px rgba(79, 172, 254, 0.35), 2px 0 8px rgba(0, 0, 0, 0.12);
+}
+
+/* TITLE */
+.sidebar-header {
+  font-weight: 800;
+  font-size: 20px;
+  margin-bottom: 18px;
+  color: #e0f7ff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* NAVIGATION */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 18px;
+}
+
+/* TOP LEVEL LINKS */
+.link {
+  background: rgba(255, 255, 255, 0.10);
+  border: none;
+  padding: 10px 12px;
+  text-align: left;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #e8faff;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
+  position: relative;
+}
+
+.link:hover {
+  background: rgba(255, 255, 255, 0.20);
+  transform: translateX(6px);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+}
+
+.link.active {
+  background: rgba(255, 255, 255, 0.32);
+  color: #003b73;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.4);
+}
+
+/* SUBMENU (Indented items) */
+.submenu {
+  margin-left: 18px;
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 6px;
+  border-left: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+/* SUBMENU BUTTONS */
+.sublink {
+  background: rgba(255, 255, 255, 0.10);
+  padding: 8px 10px;
+  color: #e8faff;
+  font-size: 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+}
+
+.sublink:hover {
+  background: rgba(255, 255, 255, 0.20);
+  transform: translateX(4px);
+}
+
+.sublink.active {
+  background: rgba(255, 255, 255, 0.32);
+  color: #003b73;
+  font-weight: 700;
+}
+
+/* CHEVRON ICON */
+.chevron-icon {
+  position: absolute;
+  right: 12px;
+  opacity: 0.9;
+}
+
+/* LOGOUT */
+.sidebar-bottom {
+  margin-top: 20px;
+}
+
+.logout {
+  background: #003b73;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  box-shadow: 0 3px 10px rgba(255, 23, 68, 0.35);
+}
+
+.logout:hover {
+  background: #0e4b84;
+  transform: translateY(-3px);
+}
+
+/* ICONS */
+.link .icon,
+.sublink .icon {
+  margin-right: 10px;
+  font-size: 18px;
+  opacity: 0.9;
+}

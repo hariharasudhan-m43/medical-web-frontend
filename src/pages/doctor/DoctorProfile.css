@@ -1,0 +1,116 @@
+/* ------------------------------------------------------ */
+/*      DOCTOR PROFILE – PREMIUM ANIMATED UI UPGRADE      */
+/* ------------------------------------------------------ */
+
+:root {
+  --primary: #2563eb;
+  --primary-hover: #0369a1;
+  --accent: #0ea5e9;
+  --card-bg: #ffffff;
+  --page-bg: #f6f9fc;
+  --text-dark: #333;
+  --shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+/* PAGE CONTAINER */
+.doctorProfileContainer {
+  padding: 20px;
+  margin-left: 220px;
+  font-family: "Poppins", sans-serif;
+  background: var(--page-bg);
+  min-height: 100vh;
+  animation: fadeSlide 0.6s ease;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* PAGE TITLE */
+.title {
+  font-size: 26px;
+  font-weight: bold;
+  color: var(--primary-hover);
+  margin-bottom: 20px;
+  animation: smoothRise 0.5s ease-out;
+}
+
+@keyframes smoothRise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* PROFILE CARD */
+.profileCard {
+  background: var(--card-bg);
+  padding: 20px;
+  width: 380px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  border-left: 5px solid var(--accent);
+  animation: cardPop 0.45s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+@keyframes cardPop {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.profileCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* PROFILE TEXT */
+.profileCard p {
+  margin: 12px 0;
+  font-size: 16px;
+  color: var(--text-dark);
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* LOAD + ERROR TEXT */
+.loading,
+.error {
+  margin-left: 220px;
+  font-size: 18px;
+  animation: fadeIn 0.4s ease;
+}
+
+.loading {
+  color: #555;
+}
+
+.error {
+  color: red;
+}
+
+/* BUTTONS (if used inside this page) */
+.profileButton {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: linear-gradient(90deg,#1d4ed8,#0ea5e9);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  margin-top: 10px;
+  transition: 0.3s ease;
+}
+
+.profileButton:hover {
+  background: var(--primary-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 14px rgba(37,99,235,0.35);
+}
+
+.profileButton:active {
+  transform: translateY(0);
+}
